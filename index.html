@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Soalan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4a90e2, #6dd5fa);
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      margin: 80px auto;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+
+    .option {
+      display: block;
+      background: #fff;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      margin: 8px 0;
+      padding: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+
+    .option:hover {
+      background: #4a90e2;
+      color: #fff;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    #nextBtn {
+      display: none;
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #00c853;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #nextBtn:hover {
+      background: #009624;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Kuis Soalan</h1>
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <div id="options"></div>
+      <div id="result"></div>
+      <button id="nextBtn" onclick="nextQuestion()">Soalan Seterusnya ➡️</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "1. Apa maksud ngentot?",
+        options: ["bercocok tanam", "membuat anak", "ngocok"],
+        answer: "membuat anak"
+      },
+      {
+        question: "2. alat yang diperlukan untuk ngocok?",
+        options: ["pake tangan", "pake tangan dan bkp", "pisau", "gunting"],
+        answer: "pake tangan dan bkp"
+      },
+      {
+        question: "3. hp digunakan untuk apa?",
+        options: [
+          "nonton kartun",
+          "nonton bkp",
+          "membuat donat",
+          "ngentot"
+        ],
+        answer: "nonton bkp"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = questions[current];
+      document.getElementById("question").innerText = q.question;
+
+      const optionsContainer = document.getElementById("options");
+      optionsContainer.innerHTML = "";
+
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.className = "option";
+        btn.onclick = () => checkAnswer(opt);
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById("result").innerText = "";
+      document.getElementById("nextBtn").style.display = "none";
+    }
+
+    function checkAnswer(selected) {
+      const q = questions[current];
+      const result = document.getElementById("result");
+
+      if (selected === q.answer) {
+        result.innerHTML = "✅ Betul!";
+        score++;
+      } else {
+        result.innerHTML = `❌ Salah! Jawapan betul: <b>${q.answer}</b>`;
+      }
+
+      document.getElementById("nextBtn").style.display = "inline-block";
+
+      // Disable all buttons
+      const buttons = document.querySelectorAll(".option");
+      buttons.forEach(btn => btn.disabled = true);
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < questions.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("quiz").innerHTML = `
+          <h2>🎉 Kuis Selesai!</h2>
+          <p>Skor kamu: <b>${score}</b> dari ${questions.length}</p>
+        `;
+      }
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
